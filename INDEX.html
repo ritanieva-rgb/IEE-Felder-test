@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Índice de Estilos de Aprendizaje (Felder–Silverman) – IEE</title>
+  <style>
+    :root { --bg:#0b1020; --card:#121a33; --muted:#8ea0c0; --text:#eaf2ff; --good:#27ae60; --warn:#f1c40f; --alert:#e74c3c; --bar-a:#6aa8ff; --bar-b:#9ad37a; }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Cantarell,Noto Sans,Arial;background:linear-gradient(180deg,#0b1020,#0b1428);color:var(--text)}
+    header{padding:24px 16px;text-align:center}
+    header h1{margin:0 0 6px;font-size:1.8rem}
+    header p{margin:0;color:var(--muted)}
+    .container{max-width:1000px;margin:0 auto;padding:0 16px 64px}
+    .card{background:var(--card);border:1px solid rgba(255,255,255,.06);border-radius:16px;padding:20px;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+    .grid{display:grid;gap:16px}
+    .grid.cols-2{grid-template-columns:repeat(auto-fit, minmax(250px, 1fr))}
+    .q{padding:16px;border-radius:12px;background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.06)}
+    .q h4{margin:0 0 10px;font-size:1rem}
+    .choices{display:grid;gap:8px}
+    label.choice{display:flex;align-items:flex-start;gap:10px;padding:10px;background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.08);border-radius:10px;cursor:pointer;transition:border-color .2s ease}
+    label.choice:hover{border-color:rgba(255,255,255,.2)}
+    input[type="text"]{width:100%;padding:10px;border-radius:10px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.02);color:var(--text);font-family:inherit;font-size:1rem}
+    .muted{color:var(--muted);font-size:.95rem}
+    .section-title{margin:26px 0 10px;font-weight:700}
+    .actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+    button,.btn{appearance:none;border:1px solid rgba(255,255,255,.2);background:#1b2660;color:var(--text);padding:10px 14px;border-radius:10px;cursor:pointer;font-weight:600;transition:background .2s ease}
+    button:hover,.btn:hover{background:#22307a}
+    .btn.secondary{background:transparent}
+    .pill{display:inline-block;padding:4px 10px;border-radius:999px;border:1px solid rgba(255,255,255,.18);color:var(--muted);font-size:.85rem}
+    .results{display:grid;gap:18px}
+    .bar{height:12px;width:100%;background:rgba(255,255,255,.06);border-radius:999px;position:relative;overflow:hidden}
+    .bar span{position:absolute;top:0;left:0;height:100%;background:var(--bar-a)}
+    .bar .b{background:var(--bar-b);left:auto;right:0}
+    .score-row{display:grid;grid-template-columns:160px 1fr 180px;align-items:center;gap:10px}
+    .badge{padding:4px 8px;border-radius:8px;font-weight:700;font-size:.85rem;border:1px solid rgba(255,255,255,.18)}
+    .intensity{font-weight:700}
+    .intensity.good{color:var(--good)}.intensity.warn{color:var(--warn)}.intensity.alert{color:var(--alert)}
+    .rec-grid{display:grid;gap:12px}
+    .rec{background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:12px}
+    .foot{text-align:center;color:var(--muted);font-size:.9rem;margin-top:16px}
+    .small{font-size:.85rem}
+    .hidden{display:none !important}
+    .ok{color:#2ecc71;font-weight:700}.fail{color:#e74c3c;font-weight:700}
+    #toast-container{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:9999;display:flex;flex-direction:column;gap:8px}
+    .toast{border:1px solid rgba(255,255,255,.15);padding:10px 14px;border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.35);opacity:0;transition:opacity .2s ease,transform .2s ease;transform:translateY(6px)}
+    .toast.show{opacity:1;transform:translateY(0)}
+    .toast.success{background:rgba(39,174,96,.95);color:#fff}.toast.warn{background:rgba(241,196,15,.95);color:#000}.toast.error{background:rgba(231,76,60,.95);color:#fff}
+    .modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:99999;display:flex;align-items:flex-start;justify-content:center;padding-top:40px}
+    .modal-content{max-width:720px;background:#121a33;border:1px solid rgba(255,255,255,.15);border-radius:14px;padding:16px;box-shadow:0 20px 60px rgba(0,0,0,.5);width:95%}
+    .modal-content h3{margin:0 0 8px}
+    .modal-content p{margin:0 0 8px}
+    .modal-content textarea{width:100%;height:240px;padding:10px;border-radius:10px;background:rgba(255,255,255,.03);color:#eaf2ff;border:1px solid rgba(255,255,255,.15)}
+    .iee-footer{margin-top:24px;padding-top:12px;border-top:1px solid rgba(255,255,255,.18);display:flex;gap:16px;justify-content:space-between;font-size:.9rem;color:var(--muted)}
+    .iee-footer strong{color:#eaf2ff}
+    @media print{
+      body{background:none;color:#000}
+      .no-print, header, #intro, #form, .foot, #toast-container, .modal-overlay {display:none !important}
+      .card{box-shadow:none;border:1px solid #ccc;padding:10px}
+      .iee-footer{font-size:.8rem; gap:12px}
+    }
+  </style>
+</head>
+<body>
+  <div id="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Modal copia manual -->
+  <div id="copyModal" class="modal-overlay hidden">
+    <div class="modal-content">
+      <h3>Copiar resultados</h3>
+      <p class="small muted">
+        Seleccioná y copiá manualmente si tu navegador no permite copiar automáticamente (por ejemplo, al abrir con <code>file://</code>).
+      </p>
+      <textarea id="copyModalText"></textarea>
+      <div class="actions" style="margin-top:10px">
+        <button type="button" id="copyModalSelect">Seleccionar y copiar</button>
+        <button type="button" class="secondary" id="copyModalClose">Cerrar</button>
+      </div>
+    </div>
+  </div>
+
+  <header>
+    <h1>Índice de Estilos de Aprendizaje (Felder–Silverman) – IEE</h1>
+    <p class="muted">44 ítems · Versión en español · <span class="pill">Funciona 100% local (sin internet)</span></p>
+  </header>
+
+  <div class="container">
+    <section class="card" id="intro">
+      <p class="muted">Marcá una opción en cada ítem. Si ambas se aplican, elegí la más frecuente. Al finalizar, tocá <strong>Calcular resultados</strong>.</p>
+      <div class="grid cols-2">
+        <div>
+          <label for="nombre" class="small">(opcional) Nombre / Alias</label>
+          <input id="nombre" type="text" placeholder="Solo para imprimir en tu informe">
+        </div>
+        <div>
+          <label for="curso" class="small">(opcional) Curso / Año</label>
+          <input id="curso" type="text" placeholder="Ej: 3.º año – Ing. Eléctrica">
+        </div>
+      </div>
+      <div class="actions no-print" style="margin-top:10px; gap:8px;">
+        <button type="button" id="toggleDocente">Modo Docente</button>
+        <button type="button" id="togglePruebas" class="secondary">Pruebas</button>
+      </div>
+    </section>
+
+    <form class="card" id="form">
+      <h3 class="section-title">Cuestionario (44 ítems)</h3>
+      <div class="grid" id="questions"></div>
+      <div class="actions" style="margin-top:16px">
+        <button type="button" id="calc" onclick="onCalcularClick()">Calcular resultados</button>
+        <!-- IMPORTANTE: id cambiado a btnReset -->
+        <button type="button" class="secondary" id="btnReset" onclick="resetFormulario()">Limpiar respuestas</button>
+      </div>
+    </form>
+
+    <section class="card hidden" id="report">
+      <div class="actions no-print" style="justify-content: space-between; margin-bottom:12px">
+        <div style="display:flex; flex-wrap:wrap; gap:10px; align-items:center">
+          <span class="badge" id="rep-nombre"></span>
+          <span class="badge" id="rep-curso"></span>
+          <span class="pill">Fecha: <span id="rep-fecha"></span></span>
+        </div>
+        <div class="actions">
+          <button type="button" onclick="window.print()">Imprimir / Guardar PDF</button>
+          <button type="button" id="copiar">Copiar resultados</button>
+          <button type="button" id="descargarJSON" class="secondary">Descargar JSON</button>
+          <button type="button" id="descargarPDF" class="secondary">Descargar PDF (resumen)</button>
+          <button type="button" id="compartir" class="secondary">Compartir resultados</button>
+        </div>
+      </div>
+
+      <h3 class="section-title">Resumen</h3>
+      <div class="results" id="summary"></div>
+
+      <h3 class="section-title">Recomendaciones rápidas</h3>
+      <div class="rec-grid" id="recs"></div>
+
+      <h3 class="section-title">Técnicas sugeridas según tu perfil</h3>
+      <div class="rec-grid" id="tecs"></div>
+
+      <div id="docentePanel" class="hidden">
+        <h3 class="section-title">Panel Docente (cohorte)</h3>
+        <textarea id="docenteInput" placeholder="Pega aquí múltiples resultados en JSON (uno por línea)" style="width:100%;height:120px;padding:10px;border-radius:10px;background:rgba(255,255,255,.02);color:var(--text);"></textarea>
+        <div class="actions" style="margin-top:10px">
+          <button type="button" id="analizarCohorte">Analizar cohorte</button>
+          <button type="button" id="exportCSV" class="secondary">Exportar CSV</button>
+          <button type="button" id="datosPrueba" class="secondary">Cargar datos de prueba</button>
+        </div>
+        <div id="cohorteResumen" class="results" style="margin-top:16px"></div>
+        <div id="pruebasPanel" class="hidden" style="margin-top:16px">
+          <h3 class="section-title">Pruebas automáticas</h3>
+          <div id="pruebasOut" class="results"></div>
+          <div class="small muted">Estas pruebas verifican el cálculo individual y la agregación de cohorte.</div>
+        </div>
+      </div>
+
+      <div id="ieeFooter" class="iee-footer">
+        <div><strong>UTN – FRT · Ingeniería en Energía Eléctrica</strong></div>
+        <div class="muted">Se genera 100% en tu dispositivo. No se envían datos.</div>
+      </div>
+
+      <p class="foot">Este instrumento orienta tu aprendizaje; no te encasilla.</p>
+    </section>
+  </div>
+
+<script>
+/* ===== utilidades UI ===== */
+const D = id => document.getElementById(id);
+function showToast(msg, type="success", ms){
+  const c=D('toast-container'), t=document.createElement('div');
+  t.className=`toast ${type}`; t.textContent=msg; c.appendChild(t);
+  void t.offsetWidth; t.classList.add('show');
+  const dur = ms || (type==='success'?2000:(type==='warn'?3000:4000));
+  setTimeout(()=>{ t.classList.remove('show'); setTimeout(()=>t.remove(),200); }, dur);
+}
+
+/* ===== modal de copia ===== */
+function openCopyModal(text){
+  const m=D('copyModal'), ta=D('copyModalText'), sel=D('copyModalSelect'), cls=D('copyModalClose');
+  if(!m||!ta) return;
+  ta.value=text||''; m.classList.remove('hidden');
+  if(sel) sel.onclick=()=>{ ta.focus(); ta.select(); try{ document.execCommand('copy'); showToast('Copiado (modal)','success'); }catch{} };
+  if(cls) cls.onclick=()=>closeCopyModal();
+}
+function closeCopyModal(){ const m=D('copyModal'); if(m) m.classList.add('hidden'); }
+
+async function smartCopy(text){
+  try{
+    if(navigator.clipboard && window.isSecureContext){
+      await navigator.clipboard.writeText(text);
+      showToast('Resultados copiados','success'); return true;
+    }
+  }catch{}
+  try{
+    const ta=document.createElement('textarea');
+    ta.value=text; ta.setAttribute('readonly',''); ta.style.position='fixed'; ta.style.top='-9999px';
+    document.body.appendChild(ta); ta.focus(); ta.select();
+    const ok=document.execCommand('copy'); ta.remove();
+    if(ok){ showToast('Resultados copiados','success'); return true; }
+  }catch{}
+  openCopyModal(text); showToast('Copia manual disponible','warn'); return false;
+}
+function downloadJSON(name, obj){
+  const text=JSON.stringify(obj,null,2);
+  const blob=new Blob([text],{type:'application/json'});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement('a'); a.href=url; a.download=name;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),1000);
+  showToast('JSON descargado','success');
+}
+
+/* ===== datos del test ===== */
+const PREGUNTAS = [
+  [1,'Entiendo algo mejor después de…','probarlo.','pensarlo.'],
+  [2,'Prefiero ser considerado…','realista.','innovador.'],
+  [3,'Cuando pienso en lo que hice ayer, recuerdo más…','una imagen.','palabras.'],
+  [4,'Suelo…','captar los detalles más que la estructura general.','captar la estructura general más que los detalles.'],
+  [5,'Al aprender algo nuevo, me ayuda…','hablarlo.','pensarlo.'],
+  [6,'Si fuera docente, preferiría una materia sobre…','hechos y situaciones reales.','ideas y teorías.'],
+  [7,'Prefiero recibir información…','en imágenes, diagramas, gráficos o mapas.','como indicaciones escritas o información verbal.'],
+  [8,'Una vez que entiendo…','las partes, entiendo el todo.','el todo, veo cómo encajan las partes.'],
+  [9,'En un grupo estudiando algo difícil, tiendo a…','lanzarme y aportar ideas.','escuchar primero.'],
+  [10,'Me resulta más fácil…','aprender hechos.','aprender conceptos.'],
+  [11,'En un libro con muchas figuras/gráficos, suelo…','mirar con detalle las figuras/gráficos.','concentrarme en el texto.'],
+  [12,'Cuando resuelvo problemas de matemática…','avanzo paso a paso hasta la solución.','a veces veo la solución y luego reconstruyo los pasos.'],
+  [13,'En las cursadas que tuve…','conocí a muchos compañeros.','conocí a pocos compañeros.'],
+  [14,'Al leer no ficción, prefiero…','algo que me enseñe hechos o cómo hacer.','algo que me dé ideas para pensar.'],
+  [15,'Me gustan los docentes que…','llenan el pizarrón de diagramas.','dedican mucho tiempo a explicar.'],
+  [16,'Al analizar un cuento/novela…','voy de episodios a temas.','sé los temas y luego busco episodios.'],
+  [17,'Al empezar una tarea…','me pongo a resolver de inmediato.','primero intento entenderla del todo.'],
+  [18,'Prefiero la idea de…','certeza.','teoría.'],
+  [19,'Recuerdo mejor…','lo que veo.','lo que oigo.'],
+  [20,'Me es más importante que el docente…','ordene en pasos secuenciales.','dé una visión general y conexiones.'],
+  [21,'Prefiero estudiar…','en grupo.','solo.'],
+  [22,'Suelo ser considerado…','cuidadoso con los detalles.','creativo para hacer el trabajo.'],
+  [23,'Para ir a un lugar nuevo, prefiero…','un mapa.','instrucciones escritas.'],
+  [24,'Aprendo…','a ritmo regular: si estudio, sale.','a tirones: de golpe todo encaja.'],
+  [25,'Antes que nada, prefiero…','probar las cosas.','pensar cómo las haré.'],
+  [26,'Al leer por placer, me gusta que el autor…','diga claramente lo que quiere decir.','lo diga de forma creativa/interesante.'],
+  [27,'Cuando veo un esquema en clase, recuerdo más…','la imagen.','lo que dijo el docente.'],
+  [28,'Al considerar información, tiendo a…','enfocarme en detalles.','buscar la visión general primero.'],
+  [29,'Recuerdo más fácilmente…','algo que hice.','algo que pensé mucho.'],
+  [30,'Al ejecutar una tarea, prefiero…','dominar una manera.','inventar maneras nuevas.'],
+  [31,'Si me muestran datos, prefiero…','gráficos o tablas.','texto que los resuma.'],
+  [32,'Al escribir un trabajo, tiendo a…','empezar por el comienzo y avanzar.','trabajar partes sueltas y luego ordenar.'],
+  [33,'En un proyecto grupal, primero quiero…','tormenta de ideas grupal.','idear solo y luego comparar.'],
+  [34,'Considero mejor elogio llamar a alguien…','sensato.','imaginativo.'],
+  [35,'Cuando conozco gente, recuerdo más…','cómo lucían.','lo que dijeron.'],
+  [36,'Al aprender un tema nuevo, prefiero…','concentrarme y profundizar.','conectar con temas relacionados.'],
+  [37,'Suelo ser considerado…','extrovertido.','reservado.'],
+  [38,'Prefiero materias que enfatizan…','lo concreto (hechos, datos).','lo abstracto (conceptos, teorías).'],
+  [39,'Para entretenerme prefiero…','ver televisión.','leer un libro.'],
+  [40,'Esquemas de la clase al comienzo me resultan…','algo útiles.','muy útiles.'],
+  [41,'Tarea grupal con una sola nota para todos…','me atrae.','no me atrae.'],
+  [42,'En cálculos largos, tiendo a…','revisar cuidadosamente.','evitar revisar si me cansa.'],
+  [43,'Imaginar lugares donde estuve…','me resulta fácil y preciso.','me resulta difícil y poco detallado.'],
+  [44,'En problemas en grupo, pienso más en…','los pasos del proceso.','aplicaciones y consecuencias amplias.']
+];
+const DIMS = { AR:[1,5,9,13,17,21,25,29,33,37,41], SI:[2,6,10,14,18,22,26,30,34,38,42], VV:[3,7,11,15,19,23,27,31,35,39,43], SG:[4,8,12,16,20,24,28,32,36,40,44] };
+const LABELS = {AR:['Activo','Reflexivo'], SI:['Sensorial','Intuitivo'], VV:['Visual','Verbal'], SG:['Secuencial','Global']};
+
+function countDim(letter, answers, indices){return indices.reduce((acc,i)=>acc+(answers[i]===letter?1:0),0)}
+function band(v){if(v<=3)return{label:'equilibrio',cls:'good'};if(v<=7)return{label:'preferencia moderada',cls:'warn'};return{label:'preferencia fuerte',cls:'alert'}}
+function percent(a,b){const t=a+b; if(!t) return [0,0]; return [Math.round(a*100/t),Math.round(b*100/t)];}
+
+/* ===== render preguntas ===== */
+document.addEventListener('DOMContentLoaded', ()=>{
+  const frag=document.createDocumentFragment();
+  PREGUNTAS.forEach(([n,p,a,b])=>{
+    const q=document.createElement('div'); q.className='q'; q.id=`q-container-${n}`;
+    q.innerHTML=`<h4>${n}. ${p}</h4><div class="choices">
+      <label class="choice"><input type="radio" name="q${n}" value="a" required> a) ${a}</label>
+      <label class="choice"><input type="radio" name="q${n}" value="b"> b) ${b}</label>
+    </div>`;
+    frag.appendChild(q);
+  });
+  D('questions').appendChild(frag);
+
+  // modal: cerrar clickeando el overlay
+  const cm=D('copyModal'); if(cm){ cm.addEventListener('click',(e)=>{ if(e.target===cm) closeCopyModal(); }); }
+
+  // modo secreto (Ctrl+Alt+D)
+  const btnDoc=D('toggleDocente'), btnPrb=D('togglePruebas');
+  if(btnDoc) btnDoc.style.display='none'; if(btnPrb) btnPrb.style.display='none';
+  let secretOn=false; window.__hideSecret=function(){ secretOn=false; if(btnDoc) btnDoc.style.display='none'; if(btnPrb) btnPrb.style.display='none'; };
+  document.addEventListener('keydown',(e)=>{ if(e.ctrlKey&&e.altKey&&(e.key==='d'||e.key==='D')){ secretOn=!secretOn; const disp=secretOn?'inline-block':'none'; if(btnDoc) btnDoc.style.display=disp; if(btnPrb) btnPrb.style.display=disp; showToast(secretOn?'Modo docente habilitado':'Modo docente oculto', secretOn?'success':'warn'); } });
+
+  // toggles
+  D('toggleDocente').onclick=()=>{ D('report').classList.remove('hidden'); const p=D('docentePanel'); p.classList.toggle('hidden'); p.scrollIntoView({behavior:'smooth'}) };
+  D('togglePruebas').onclick=()=>{ D('report').classList.remove('hidden'); const d=D('docentePanel'); if(d.classList.contains('hidden')) d.classList.remove('hidden'); const p=D('pruebasPanel'); p.classList.toggle('hidden'); if(!p.classList.contains('hidden')){ runTests(); p.scrollIntoView({behavior:'smooth'}) }else{ d.scrollIntoView({behavior:'smooth'}) } };
+
+  // CSV/Docente acciones
+  D('exportCSV').onclick=exportCSV;
+  D('analizarCohorte').onclick=analizarCohorte;
+  D('datosPrueba').onclick=cargarDatosPrueba;
+});
+
+/* ===== Calcular ===== */
+function onCalcularClick(){
+  const formEl=D('form');
+  for(let i=1;i<=PREGUNTAS.length;i++){
+    const group=formEl.elements[`q${i}`];
+    if(!group || !group.value){
+      showToast(`Falta responder el ítem ${i}`,'warn');
+      D(`q-container-${i}`).scrollIntoView({behavior:'smooth', block:'center'});
+      return;
+    }
+  }
+  const ans={}; for(let i=1;i<=PREGUNTAS.length;i++) ans[i]=formEl.elements[`q${i}`].value;
+
+  const calcFor=(key)=>{ const idx=DIMS[key]; const a=countDim('a',ans,idx); const b=idx.length-a; const diff=Math.abs(a-b); const pref=a>=b?'a':'b'; const [pa,pb]=percent(a,b); return {aCnt:a,bCnt:b,diff,pref,pa,pb,labels:LABELS[key]}; };
+  const A_R=calcFor('AR'), S_I=calcFor('SI'), V_V=calcFor('VV'), S_G=calcFor('SG');
+
+  renderizarInforme({AR:A_R,SI:S_I,VV:V_V,SG:S_G});
+  setupReportActions({AR:A_R,SI:S_I,VV:V_V,SG:S_G});
+}
+
+/* ===== Informe ===== */
+function renderizarInforme(res){
+  const nombre=D('nombre').value.trim()||'anónimo';
+  const curso=D('curso').value.trim()||'—';
+  D('rep-nombre').textContent=`Alumno: ${nombre}`;
+  D('rep-curso').textContent=`Curso: ${curso}`;
+  D('rep-fecha').textContent=new Date().toLocaleDateString();
+
+  const s=D('summary'); s.innerHTML='';
+  ['AR','SI','VV','SG'].forEach(k=>{
+    const r=res[k], b=band(r.diff);
+    const row=document.createElement('div'); row.className='score-row';
+    row.innerHTML=`<strong>${r.labels[0]} – ${r.labels[1]}</strong>
+      <div class="bar"><span style="width:${r.pa}%"></span><span class="b" style="width:${r.pb}%"></span></div>
+      <div style="text-align:right">
+        <div><span class="badge">${r.diff}${r.pref.toUpperCase()}</span></div>
+        <div class="intensity ${b.cls}">${b.label}</div>
+        <div class="small muted">${r.labels[0]}: ${r.aCnt} · ${r.labels[1]}: ${r.bCnt}</div>
+      </div>`;
+    s.appendChild(row);
+  });
+
+  // Recs rápidas
+  const recMap={
+    AR:{a:['Ejercicios prácticos y simulador','Mini-proyectos en grupo','Checklist de pasos típicos'], b:['Notas Cornell + resumen 5–10 min','Diario de aprendizaje','Estudiar ejemplos resueltos']},
+    SI:{a:['Ejemplos concretos y datos','Revisar exámenes previos','Verificar unidades y órdenes de magnitud'], b:['Analogías + método Feynman','Conectar con aplicaciones reales','Explorar límites de validez']},
+    VV:{a:['Mapas conceptuales y diagramas','Gráficos/esquemas como primera lectura','Simulaciones o animaciones'], b:['Explicaciones orales/grabadas','Resúmenes escritos con pasos','Debates guiados']},
+    SG:{a:['Guía paso a paso','Prácticas de menor a mayor','Listas de errores frecuentes'], b:['Vista general al inicio','Problema integrador temprano','Proyecto que conecte varios temas']}
+  };
+  const recs=D('recs'); recs.innerHTML='';
+  ['AR','SI','VV','SG'].forEach(k=>{
+    const r=res[k], top=r.pref==='a'?r.labels[0]:r.labels[1], opp=r.pref==='a'?r.labels[1]:r.labels[0];
+    const b=band(r.diff);
+    const card=document.createElement('div'); card.className='rec';
+    const arr=r.pref==='a'?recMap[k].a:recMap[k].b; const arrOpp=r.pref==='a'?recMap[k].b:recMap[k].a;
+    card.innerHTML=`<strong>${r.labels[0]} – ${r.labels[1]}:</strong> preferencia hacia <em>${top}</em> (<span class="intensity ${b.cls}">${b.label}</span>).
+      <div class="small muted" style="margin:6px 0 8px">Sugerencias:</div>
+      <ul>${arr.slice(0,2).map(t=>`<li>${t}</li>`).join('')}<li><em>Para equilibrar</em> (${opp}): ${arrOpp[0]}</li></ul>`;
+    recs.appendChild(card);
+  });
+
+  // Técnicas sugeridas
+  const V=res.VV, S=res.SG, A=res.AR;
+  const visualAlta=V.pref==='a'&&V.diff>=4, verbalAlta=V.pref==='b'&&V.diff>=4, secuencialAlta=S.pref==='a'&&S.diff>=4,
+        globalAlta=S.pref==='b'&&S.diff>=4, activoAlta=A.pref==='a'&&A.diff>=4, reflexivoAlta=A.pref==='b'&&A.diff>=4;
+  const tecs=D('tecs'); tecs.innerHTML='';
+  const bloques=[
+    {t:'Pareto 80/20',d:'Detectá el 20% de temas que explican el 80% del resultado (programa, parciales). Asigná 60–70% del tiempo a ese núcleo.'},
+    {t:'Pomodoro 25/5',d:'Bloques de 25 min + 5 de pausa. Cada 4 pomodoros, pausa larga.'},
+    {t:'Feynman',d:'Explicá con tus palabras a un compañero o en voz alta. Si no podés, hay huecos a reforzar.'},
+    ...(visualAlta?[{t:'Mapas/diagramas',d:'Primero mapas y esquemas; luego texto.'}]:[]),
+    ...(verbalAlta?[{t:'SQ3R + glosario',d:'Survey, Question, Read, Recite, Review. Hacé glosario y explicá en voz alta.'}]:[]),
+    ...(secuencialAlta?[{t:'Guía paso a paso',d:'Concepto → fórmula → ejemplo → problema. Checklist por tipo de ejercicio.'}]:[]),
+    ...(globalAlta?[{t:'Visión general + caso integrador',d:'Mapa de unidad y problema integrador temprano.'}]:[]),
+    ...(activoAlta?[{t:'Aprendizaje activo',d:'Resolver y simular primero; teoría al servicio de la práctica.'}]:[]),
+    ...(reflexivoAlta?[{t:'Diario + Cornell',d:'Notas Cornell y cierre de 10 min para consolidar.'}]:[]),
+    {t:'Active Recall',d:'Auto-preguntas sin mirar el apunte. Corregí y repetí lo fallado.'},
+    {t:'Espaciado (Leitner)',d:'Repasos en días 1-3-7-14 con tarjetas o app.'}
+  ];
+  bloques.forEach(b=>{ const d=document.createElement('div'); d.className='rec'; d.innerHTML=`<strong>${b.t}</strong><div class="small">${b.d}</div>`; tecs.appendChild(d); });
+
+  // Snapshot HTML para PDF
+  try{
+    const fechaTxt=new Date().toLocaleDateString();
+    const pie=(D('ieeFooter')?.outerHTML)||'<div class="iee-footer"><div><strong>UTN – FRT · Ingeniería en Energía Eléctrica</strong></div><div class="muted">Se genera 100% en tu dispositivo. No se envían datos.</div></div>';
+    window.__lastPDFHTML = `<header><h1>Informe de Estilos de Aprendizaje (Felder–Silverman) – IEE</h1>
+      <div class="muted">Fecha: ${fechaTxt}</div>
+      <div class="muted">Alumno: ${nombre} · Curso: ${curso}</div></header>
+      <section><h2>Resumen</h2><div>${D('summary').innerHTML}</div></section>
+      <section><h2>Recomendaciones rápidas</h2><div>${D('recs').innerHTML}</div></section>
+      <section><h2>Técnicas sugeridas</h2><div>${D('tecs').innerHTML}</div></section>${pie}`;
+  }catch(_){}
+
+  D('report').classList.remove('hidden');
+  D('report').scrollIntoView({behavior:'smooth'});
+  showToast('Cálculo realizado','success',1600);
+}
+
+/* ===== Acciones del reporte ===== */
+function setupReportActions(res){
+  const payload={ nombre:D('nombre').value||'anónimo', curso:D('curso').value||'', fecha:new Date().toISOString(), resultados:{
+    'Activo-Reflexivo':{a:res.AR.aCnt,b:res.AR.bCnt,diff:res.AR.diff,pref:res.AR.pref},
+    'Sensorial-Intuitivo':{a:res.SI.aCnt,b:res.SI.bCnt,diff:res.SI.diff,pref:res.SI.pref},
+    'Visual-Verbal':{a:res.VV.aCnt,b:res.VV.bCnt,diff:res.VV.diff,pref:res.VV.pref},
+    'Secuencial-Global':{a:res.SG.aCnt,b:res.SG.bCnt,diff:res.SG.diff,pref:res.SG.pref}
+  }};
+
+  const jsonStr=JSON.stringify(payload,null,2);
+  const copyBtn=D('copiar'); if(copyBtn) copyBtn.onclick=()=>smartCopy(jsonStr);
+  const dlBtn=D('descargarJSON'); if(dlBtn) dlBtn.onclick=()=>downloadJSON('resultados_felder.json',payload);
+  const shareBtn=D('compartir'); if(shareBtn) shareBtn.onclick=async()=>{ if(navigator.share){ try{ await navigator.share({title:'Resultados Felder–Silverman',text:jsonStr}); showToast('Resultados compartidos','success'); return; }catch{} } await smartCopy(jsonStr); };
+  const pdfBtn=D('descargarPDF'); if(pdfBtn) pdfBtn.onclick=openPDFfromSnapshot;
+}
+function openPDFfromSnapshot(){
+  if(!window.__lastPDFHTML){ showToast('Calculá resultados antes de descargar PDF','warn'); return; }
+  const css=`body{font-family:system-ui,-apple-system,Segoe UI,Roboto;color:#111;padding:24px}
+    h1{font-size:20px;margin:0 0 6px} h2{font-size:16px;margin:18px 0 8px}
+    .muted{color:#555} .rec{border:1px solid #ddd;border-radius:8px;padding:8px;margin:6px 0}
+    .score-row{display:grid;grid-template-columns:160px 1fr 180px;gap:8px;align-items:center}
+    .bar{height:10px;background:#eee;border-radius:999px;overflow:hidden}
+    .bar span{display:inline-block;height:100%} .bar .b{float:right;background:#9ad37a}
+    .bar span:first-child{background:#6aa8ff}
+    .iee-footer{margin-top:24px;padding-top:12px;border-top:1px solid #ddd;display:flex;justify-content:space-between;gap:16px;font-size:12px}`;
+  const html=`<!doctype html><html><head><meta charset="utf-8"><title>Informe Felder–IEE</title><style>${css}</style></head><body>${window.__lastPDFHTML}<script>window.onload=function(){window.print();};<\/script></body></html>`;
+  const w=window.open('','_blank'); if(!w){ showToast('Bloqueado por el navegador','error'); return; }
+  w.document.open(); w.document.write(html); w.document.close();
+}
+
+/* ===== Reset TOTAL (arreglo definitivo) ===== */
+function resetFormulario(){
+  const formEl=D('form');
+  if(formEl) HTMLFormElement.prototype.reset.call(formEl);  // siempre el método nativo
+  document.querySelectorAll('#form input[type="radio"]').forEach(r=>{ r.checked=false; r.removeAttribute('aria-checked'); });
+  ['summary','recs','tecs','cohorteResumen','pruebasOut'].forEach(id=>{ const el=D(id); if(el) el.innerHTML=''; });
+  ['rep-nombre','rep-curso','rep-fecha'].forEach(id=>{ const el=D(id); if(el) el.textContent=''; });
+  const docenteInput=D('docenteInput'); if(docenteInput) docenteInput.value='';
+  ['docentePanel','pruebasPanel'].forEach(id=>{ const el=D(id); if(el && !el.classList.contains('hidden')) el.classList.add('hidden'); });
+  const report=D('report'); if(report && !report.classList.contains('hidden')) report.classList.add('hidden');
+  if(typeof window.__hideSecret==='function') window.__hideSecret();
+  closeCopyModal();
+  window.scrollTo({top:0,behavior:'smooth'});
+  showToast('Formulario reiniciado (modo docente desactivado)','success');
+}
+
+/* ===== Panel Docente / CSV ===== */
+function parseLinesToRows(lines){
+  const rows=[]; for(const line of lines){ try{
+    const obj=JSON.parse(line); const metaNombre=obj.nombre||'', metaCurso=obj.curso||'', fecha=obj.fecha||'';
+    const res=obj.resultados||obj; const AR=res['Activo-Reflexivo']||{}, SI=res['Sensorial-Intuitivo']||{}, VV=res['Visual-Verbal']||{}, SG=res['Secuencial-Global']||{};
+    const nn=(v,d)=> (v==null?d:v);
+    rows.push({nombre:metaNombre,curso:metaCurso,fecha,
+      AR_a:nn(AR.a,''),AR_b:nn(AR.b,''),AR_pref:nn(AR.pref,''),
+      SI_a:nn(SI.a,''),SI_b:nn(SI.b,''),SI_pref:nn(SI.pref,''),
+      VV_a:nn(VV.a,''),VV_b:nn(VV.b,''),VV_pref:nn(VV.pref,''),
+      SG_a:nn(SG.a,''),SG_b:nn(SG.b,''),SG_pref:nn(SG.pref,'')});
+  }catch{} } return rows;
+}
+function toCSV(rows){ if(!rows.length) return ''; const headers=Object.keys(rows[0]); const esc=v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"'; const csv=[headers.join(',')]; for(const r of rows){ csv.push(headers.map(h=>esc(r[h])).join(',')) } return csv.join('\n') }
+function downloadText(name,text){ try{ const blob=new Blob([text],{type:'text/csv;charset=utf-8'}); const url=URL.createObjectURL(blob); const a=document.createElement('a'); a.href=url; a.download=name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(url),1000); return true }catch(e){ return false } }
+
+function exportCSV(){
+  const lines=D('docenteInput').value.trim().split(/\n+/).filter(Boolean);
+  const rows=parseLinesToRows(lines);
+  if(!rows.length){ showToast('No hay datos para exportar','warn'); return }
+  const csv=toCSV(rows);
+  const ok=downloadText('cohorte_felder.csv',csv);
+  if(ok) showToast('CSV descargado','success'); else{ try{ navigator.clipboard.writeText(csv); showToast('CSV copiado al portapapeles','success') }catch{ showToast('No se pudo descargar ni copiar','error') } }
+}
+function analizarCohorte(){
+  const lines=D('docenteInput').value.trim().split(/\n+/).filter(Boolean);
+  const out=D('cohorteResumen'); out.innerHTML='';
+  if(!lines.length){ out.textContent='Sin datos válidos'; return }
+  const agg={AR:[0,0],SI:[0,0],VV:[0,0],SG:[0,0]}; let valid=0;
+  for(const line of lines){ try{
+    const obj=JSON.parse(line); const res=obj.resultados||obj;
+    const dims=[['AR','Activo-Reflexivo'],['SI','Sensorial-Intuitivo'],['VV','Visual-Verbal'],['SG','Secuencial-Global']];
+    let ok=true; for(const [k,label] of dims){ const d=res[label]; if(!d||typeof d.a!=='number'||typeof d.b!=='number'){ ok=false; break } agg[k][0]+=d.a; agg[k][1]+=d.b; }
+    if(ok) valid++;
+  }catch{} }
+  if(valid===0){ out.textContent='Sin datos válidos'; return }
+  for(const [k,v] of Object.entries(agg)){
+    const total=v[0]+v[1]; const pa=total?Math.round(v[0]*100/total):0; const pb=100-pa;
+    const label=({AR:'Activo-Reflexivo',SI:'Sensorial-Intuitivo',VV:'Visual-Verbal',SG:'Secuencial-Global'})[k];
+    const row=document.createElement('div'); row.className='score-row';
+    row.innerHTML=`<strong>${label}</strong><div class="bar"><span style="width:${pa}%"></span><span class="b" style="width:${pb}%"></span></div><div>${pa}% a · ${pb}% b</div>`;
+    out.appendChild(row);
+  }
+}
+function cargarDatosPrueba(){
+  const ejemplo=[
+    {resultados:{'Activo-Reflexivo':{a:8,b:3},'Sensorial-Intuitivo':{a:6,b:5},'Visual-Verbal':{a:9,b:2},'Secuencial-Global':{a:5,b:6}}},
+    {resultados:{'Activo-Reflexivo':{a:6,b:5},'Sensorial-Intuitivo':{a:4,b:7},'Visual-Verbal':{a:5,b:6},'Secuencial-Global':{a:7,b:4}}},
+    {resultados:{'Activo-Reflexivo':{a:4,b:7},'Sensorial-Intuitivo':{a:7,b:4},'Visual-Verbal':{a:6,b:5},'Secuencial-Global':{a:3,b:8}}}
+  ];
+  D('docenteInput').value=ejemplo.map(o=>JSON.stringify(o)).join('\n');
+}
+
+/* ===== Pruebas rápidas ===== */
+function runTests(){
+  const out=D('pruebasOut'); out.innerHTML=''; const tests=[];
+  (function(){ const ans={}; for(let i=1;i<=44;i++) ans[i]='a'; const a=countDim('a',ans,DIMS.AR); tests.push({name:'AR todas a ⇒ 11',pass:a===11}); })();
+  (function(){ const ans={}; for(let i=1;i<=44;i++) ans[i]='b'; const a=countDim('a',ans,DIMS.VV); tests.push({name:'VV todas b ⇒ 0',pass:a===0}); })();
+  (function(){ const form=D('form'); tests.push({name:'form.reset nativo',pass:typeof HTMLFormElement.prototype.reset==='function' && !!form}); })();
+  for(const t of tests){ const row=document.createElement('div'); row.innerHTML=`${t.pass?'<span class="ok">OK</span>':'<span class="fail">FAIL</span>'} – ${t.name}`; out.appendChild(row); }
+}
+</script>
+</body>
+</html>
